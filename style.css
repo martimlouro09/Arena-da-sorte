@@ -1,0 +1,49 @@
+:root{--bg:#0e1a2b;--card:#17263c;--ink:#f2f5fb;--mut:#9aa8c0;--line:#2c3e5c;--lime:#c6ff00;--org:#ff6a00;--ok:#19c37d;--bad:#ff5a5a;
+--desporto:"Montserrat","Arial Black",Arial,sans-serif;--titulo:"Anton",Impact,"Arial Narrow Bold",sans-serif;--label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .4s}
+body.win{background:#12805a}
+body.lose{background:#a42a2a}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px;grid-template-columns:repeat(2,1fr);
+grid-template-areas:"top top" "jog apo" "car apo" "che che" "his his"}
+header{grid-area:top;text-align:center;padding:10px 0 6px}
+h1{margin:4px 0;font:italic 900 clamp(2.6rem,9vw,5.2rem)/1.05 var(--desporto);letter-spacing:-.02em;color:var(--lime)}
+.sub{margin:0;font:italic 700 1.25rem var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.sub::before,.sub::after{content:"";display:inline-block;width:40px;height:2px;background:var(--lime);vertical-align:middle;margin:0 14px}
+.a-jogador{grid-area:jog}.a-carteira{grid-area:car}.a-aposta{grid-area:apo}.a-cheque{grid-area:che}.a-hist{grid-area:his}
+.card{background:var(--card);border-radius:12px;padding:18px;border-top:4px solid var(--lime)}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:400 1.7rem var(--titulo);text-transform:uppercase;letter-spacing:.06em}
+h2 i{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;background:var(--lime);color:#0e1a2b;font:400 1.3rem var(--titulo);font-style:normal;border-radius:6px;letter-spacing:0}
+label{display:block;margin:10px 0 4px;font:700 1rem var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+input[type=text],input[type=number]{width:100%;padding:10px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600}
+input:focus{outline:none;border-color:var(--lime)}
+.radio label{color:var(--ink);font:500 1.1rem var(--label);letter-spacing:.04em;margin:4px 0;text-transform:none}
+button{margin-top:10px;padding:10px 20px;border:0;border-radius:6px;background:var(--lime);color:#0e1a2b;font:400 1.15rem var(--titulo);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.1)}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled,input:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input{flex:1;min-width:130px;margin-top:10px}
+.saldo{display:inline-block;font:400 3rem var(--titulo);letter-spacing:.06em;color:var(--lime);background:#000;border-radius:8px;padding:2px 16px}
+.notes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{margin:0;padding:0;background:none;line-height:0;border:2px solid transparent;border-radius:6px}
+.note:hover:not(:disabled){border-color:var(--lime);filter:none}
+.note img{width:100px;height:auto;display:block;border-radius:4px}
+.mystery{margin-top:14px;text-align:center;font:400 4.2rem/1 var(--titulo);color:#ffb300;background:#000;border-radius:10px;padding:8px}
+.stats{display:flex;gap:10px}
+.stats div{flex:1;text-align:center;background:#000;border-radius:8px;padding:8px;font:700 .85rem var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.stats b{display:block;font:400 1.9rem var(--titulo);color:#ffb300;letter-spacing:.05em}
+.msg{min-height:1.3em;margin:10px 0 0;font-weight:700}.err{color:#ffb0b0}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:var(--lime);color:#0e1a2b;font:700 .95rem var(--label);letter-spacing:.14em;text-transform:uppercase;padding:8px}
+td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.04)}
+.w{color:var(--ok);font-weight:800}.l{color:var(--bad);font-weight:800}
+.cheque{border:3px double #8a6d1d;border-radius:6px;padding:18px;background:linear-gradient(135deg,#fdf6dc,#f3e3a8);color:#3b2f0b;font-family:"Courier New",monospace}
+.cheque .top{display:flex;justify-content:space-between;font-size:.8rem;flex-wrap:wrap;gap:6px}
+.cheque .line{margin:14px 0 0;border-bottom:1px solid #3b2f0b;padding-bottom:3px}
+.cheque .big{font-size:1.6rem;font-weight:700}
+.cheque .sign{text-align:right;font-size:.8rem}
+[hidden]{display:none!important}
+@media (max-width:760px){main{grid-template-columns:1fr;grid-template-areas:"top" "jog" "car" "apo" "che" "his"}.sub::before,.sub::after{display:none}}
